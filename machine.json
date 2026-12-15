@@ -1,0 +1,72 @@
+{
+ "declaration_sha256": "398ce4fdb04023b1604d62bdf7abea1bbb499f5235a8e94f63737467c3fd144f",
+ "ended": {
+  "gone": null,
+  "note": "GitHub deletes the virtual machine when the job ends; the run's public page shows the end"
+ },
+ "facts": {
+  "built from": "",
+  "cpu limit": "4",
+  "fatal": "not a git repository (or any of the parent directories): .git",
+  "files in the home folder not from the author's repository": "",
+  "host": "runnervmdxvd2",
+  "image": "ubuntu24 20261129.29.1",
+  "kernel": "Linux 7.0.0-1020-azure x86_64",
+  "memory limit": "16760320000",
+  "names with sencor, clawdbot or openclaw on the file system": "0",
+  "os": "Ubuntu 24.04.5 LTS",
+  "processor": "AMD EPYC 9V45 96-Core Processor",
+  "python": "Python 3.12.3",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "time": "2026-12-15T13:32:03Z"
+ },
+ "steps": [
+  {
+   "command": "git clone -q https://github.com/gon-foundation/verifier && cd verifier && git checkout -q 97fedf4 && git rev-parse HEAD && git status --short | wc -l",
+   "ended": "2026-12-15T12:58:17.292524Z",
+   "exit": 0,
+   "name": "source",
+   "output": "97fedf47d9b64dab63dda5fe36e9d529b2f9ffaa\n0\n",
+   "started": "2026-12-15T12:58:16.619661Z"
+  },
+  {
+   "command": "cd verifier && python3 -m venv .venv && . .venv/bin/activate && pip install -q -e . 2>&1 | tail -2; python --version && pip list --format=freeze | grep -iE '^(cryptography|pyyaml|gravit)'",
+   "ended": "2026-12-15T12:58:21.952003Z",
+   "exit": 0,
+   "name": "python",
+   "output": "Python 3.12.3\ncryptography==51.0.1\ngravit-verifier==0.9.0\nPyYAML==6.0.5\n",
+   "started": "2026-12-15T12:58:17.292668Z"
+  },
+  {
+   "command": "curl -sSf https://sh.rustup.rs | sh -s -- -y -q --profile minimal 2>&1 | tail -1; . ~/.cargo/env && rustc --version && cd verifier/rust && cargo build --release --example replay 2>&1 | tail -2",
+   "ended": "2026-12-15T12:58:28.997299Z",
+   "exit": 0,
+   "name": "rust",
+   "output": "CFLAGS_x86_64-unknown-linux-gnu = None\nrustc 1.100.1 (20ddd0171 2026-11-25)\n   Compiling gravit-verifier-rs v0.9.0 (/home/runner/work/outside-checks/outside-checks/check/verifier/rust)\n    Finished `release` profile [optimized] target(s) in 6.50s\n",
+   "started": "2026-12-15T12:58:21.952115Z"
+  },
+  {
+   "command": "cd verifier && . .venv/bin/activate && . ~/.cargo/env && python tools/difftest_runner.py . 30362 30481 1 my-seeds.jsonl",
+   "ended": "2026-12-15T13:32:02.819800Z",
+   "exit": 0,
+   "name": "run",
+   "output": "0 seeds already done, 120 to run with 1 workers\n50/120 seed 30411 mismatches 0\n100/120 seed 30461 mismatches 0\nfinished\n",
+   "started": "2026-12-15T12:58:28.997421Z"
+  },
+  {
+   "command": "cd verifier && . .venv/bin/activate && curl -sS -O https://raw.githubusercontent.com/gon-foundation/verifier/main/reports/external-2026-12-13/compare_seeds.py && sha256sum compare_seeds.py reports/external-2026-12-13/compare_seeds.py my-seeds.jsonl reports/difftest-ext-2026-12-10/seeds.jsonl.gz && ls failed.txt mismatches-*.json 2>/dev/null | wc -l && python compare_seeds.py reports/difftest-ext-2026-12-10/seeds.jsonl.gz my-seeds.jsonl",
+   "ended": "2026-12-15T13:32:03.138610Z",
+   "exit": 0,
+   "name": "compare",
+   "output": "69a78171da2bab20fa8ec32b1e1a7b658755267645c2be6a44ea5f1275203e4a  compare_seeds.py\n69a78171da2bab20fa8ec32b1e1a7b658755267645c2be6a44ea5f1275203e4a  reports/external-2026-12-13/compare_seeds.py\n4784e759a79b5b3d143b3c15a475cadf0c1233a66b5fb95328a1db289ab84684  my-seeds.jsonl\n2112647337772e599a24aaf949e754d350ae6643a7972175bd3325cbe2f409bf  reports/difftest-ext-2026-12-10/seeds.jsonl.gz\n0\n120 seeds compared, 120 equal to the published lines\nRESULT: REPRODUCED\n",
+   "started": "2026-12-15T13:32:02.819921Z"
+  }
+ ],
+ "stopped_by": null,
+ "where": {
+  "commit": "8b405faf84a2f36d39cdbfe362a5e2dd51801168",
+  "facts_at_start": "host: runnervmdxvd2\ntime: 2026-12-15T12:56:31Z\nos: Ubuntu 24.04.5 LTS\nkernel: Linux 7.0.0-1020-azure x86_64\nprocessor: AMD EPYC 9V45 96-Core Processor\ncpu limit: 4\nmemory limit: 16760320000\npython: Python 3.12.3\nrustc: rustc 1.100.1 (20ddd0171 2026-11-25)\nbuilt from: \nimage: \nnames with sencor, clawdbot or openclaw on the file system: 0\nfatal: not a git repository (or any of the parent directories): .git\nfiles in the home folder not from the author's repository: \n",
+  "host": "https://github.com/diggertydog/outside-checks/actions/runs/49545096461/attempts/1",
+  "service": "https://github.com"
+ }
+}
